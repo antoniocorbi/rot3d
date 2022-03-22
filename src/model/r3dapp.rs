@@ -14,7 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // -- [Use std] -----------------------------------------------------------
-use std::vec;
+use std::{vec, rc::Rc};
 // -- [Use own] -----------------------------------------------------------
 use crate::model::matrix;
 // -- [Use others] --------------------------------------------------------
@@ -23,7 +23,7 @@ use eframe::egui;
 /// Our app. data.
 pub struct R3dApp {
     world: egui::Rect, // -- world coordinates
-    pub (crate) points: Vec<Vec<f32>>,
+    pub (crate) points: Rc<Vec<Vec<f32>>>,
     projm: matrix::Matrix<f32>,
     rotm: matrix::Matrix<f32>,
     pub dv: bool, // Draw vertices?
@@ -37,7 +37,7 @@ impl R3dApp {
         let world = w;
         let rotm = matrix::Matrix::<f32>::new_rotation_z(0.0);
         let projm= matrix::Matrix::<f32>::new_projection2d();
-        let points: Vec<Vec<f32>> = vec![
+        let points: Rc<Vec<Vec<f32>>> = Rc::new(vec![
             vec![-0.5, -0.5, -0.5], // #0
             vec![ 0.5, -0.5, -0.5], // #1
             vec![ 0.5,  0.5, -0.5], // #2
@@ -47,7 +47,7 @@ impl R3dApp {
             vec![ 0.5, -0.5,  0.5], // #5
             vec![ 0.5,  0.5,  0.5], // #6
             vec![-0.5,  0.5,  0.5], // #7
-        ];
+        ]);
         let dv = true;
         let astep = 0.03;
         let distance = 2.0;
