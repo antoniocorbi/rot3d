@@ -41,5 +41,5 @@ fn main() {
         initial_window_size: Some([640.0, 480.0].into()),
         .. Default::default()
     };
-    run_native(Box::new(app), native_options);
+    run_native("Rot32 App", native_options, Box::new(|_cc| Box::new(app)));
 }

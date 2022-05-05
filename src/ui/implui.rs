@@ -19,7 +19,7 @@
 
 use eframe::{
     egui,
-    epi::{App, Frame}, epaint::Color32,
+    App, Frame, epaint::Color32,
 };
 
 use crate::model::r3dapp;
@@ -27,7 +27,7 @@ use crate::model::r3dapp;
 
 trait Ui {
     //    fn create_side_panel(&mut self, ctx: &egui::Context, frame: &Frame);
-    fn create_central_panel(&mut self, ctx: &egui::Context, frame: &Frame);
+    fn create_central_panel(&mut self, ctx: &egui::Context, frame: &mut Frame);
     fn draw_contents(&mut self, ui: &mut egui::Ui, screenr: egui::Rect);
     // fn process_keys(&mut self, ui: &mut egui::Ui, r: egui::Rect);
 }
@@ -47,7 +47,7 @@ impl Scalable for Vec<f32> {
 }
 
 impl Ui for r3dapp::R3dApp {
-    fn create_central_panel(&mut self, ctx: &egui::Context, frame: &Frame) {
+    fn create_central_panel(&mut self, ctx: &egui::Context, frame: &mut Frame) {
         eframe::egui::CentralPanel::default().show(ctx, |ui| {
             // The central pane region left after adding TopPanel's and SidePanel
 
@@ -230,19 +230,20 @@ impl Ui for r3dapp::R3dApp {
 // ------------------------------------------------------------------------
 impl App for r3dapp::R3dApp {
     /// Called once before the first frame.
-    fn setup(&mut self,
-             ctx: &eframe::egui::Context,
-             _frame: &eframe::epi::Frame,
-             _storage: Option<&dyn eframe::epi::Storage>,) {
-        println!("In setup: ...");
-        ctx.set_visuals(egui::style::Visuals::dark());
-    }
+    // fn setup(&mut self,
+    //          ctx: &eframe::egui::Context,
+    //          _frame: &eframe::epi::Frame,
+    //          _storage: Option<&dyn eframe::epi::Storage>,) {
+    //     println!("In setup: ...");
+    //     ctx.set_visuals(egui::style::Visuals::dark());
+    // }
 
-    fn update(&mut self, ctx: &eframe::egui::Context, frame: &eframe::epi::Frame) {
+    fn update(&mut self, ctx: &eframe::egui::Context,
+              frame: &mut eframe::Frame) {
         self.create_central_panel(ctx, frame);
     }
 
-    fn name(&self) -> &str {
-        "3D rendering + projection + rotation"
-    }
+    // fn name(&self) -> &str {
+    //     "3D rendering + projection + rotation"
+    // }
 }
