@@ -2,6 +2,7 @@
 mod model;
 mod ui;
 
+#[cfg(target_arch = "wasm32")]
 use crate::model::r3dapp;
 
 // ----------------------------------------------------------------------------
@@ -30,5 +31,5 @@ pub fn start(canvas_id: &str) -> Result<(), eframe::wasm_bindgen::JsValue> {
     let app : r3dapp::R3dApp = r3dapp::R3dApp::new(world);
 
 
-    eframe::start_web(canvas_id, Box::new(app))
+    eframe::start_web(canvas_id, Box::new(|cc| Box::new(app)))
 }
