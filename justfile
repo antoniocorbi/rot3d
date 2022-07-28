@@ -19,6 +19,19 @@ alias b := build
     echo Building rot3d app
     cargo b
 
+# Build web app
+alias bw := bweb
+@bweb:
+    echo Building rot3d webapp
+    cd {{justfile_directory()}}; ./build_web.sh
+
+# Run web app
+alias rw := rweb
+@rweb:
+    echo Running rot3d web app
+    basic-http-server --addr 127.0.0.1:8080 {{justfile_directory()}}/docs &
+    firefox 127.0.0.1:8080
+
 # Run rot3d App
 alias r := run
 run:
@@ -30,12 +43,16 @@ run:
 
 # List files in src
 @lf:
-    for f in src/*.rs \
-      ls -l $f \
+    #! /usr/bin/fish
+    for f in src/*.rs
+      ls -l $f
     end
 
-# Find source files
 @ff:
+    find {{invocation_directory()}}/src -name \*.rs -exec ls -l {} \;
+
+# Format source files
+@format:
     find {{invocation_directory()}}/src -name \*.rs -exec rustfmt {} \;
 
 # Clean leftovers
