@@ -18,23 +18,23 @@
 // pub type Matrix<T> = Vec<Vec<T>>;
 
 use std::{
-    ops::{AddAssign, Mul, Index, IndexMut},
-    fmt::Display,
     convert::From,
+    fmt::Display,
+    ops::{AddAssign, Index, IndexMut, Mul},
 };
 
 #[derive(PartialEq, Clone)]
 pub struct Matrix<T> {
-    m: Vec<Vec<T>>
+    m: Vec<Vec<T>>,
 }
 
 // -- [functions] ---------------------------------------------------------
 
 impl<T: Default + Clone + Display> Matrix<T> {
     pub fn new(r: usize, c: usize) -> Self {
-        let m = vec![vec![T::default(); c] ; r];
+        let m = vec![vec![T::default(); c]; r];
 
-        Matrix {m}
+        Matrix { m }
     }
 
     pub fn print_matrix(&self) {
@@ -59,40 +59,33 @@ impl<T: Default + Clone + Display> Matrix<T> {
 
 impl Matrix<f32> {
     pub fn new_projection2d() -> Matrix<f32> {
-        Matrix::from([[1.0, 0.0, 0.0],
-                      [0.0, 1.0, 0.0]])
+        Matrix::from([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
     }
 
     pub fn new_rotation_z(angle: f32) -> Matrix<f32> {
         let c = angle.cos();
         let s = angle.sin();
-        Matrix::from([[c, -s, 0.0],
-                      [s,  c, 0.0],
-                      [0.0, 0.0, 1.0]])
+        Matrix::from([[c, -s, 0.0], [s, c, 0.0], [0.0, 0.0, 1.0]])
     }
 
     pub fn new_rotation_x(angle: f32) -> Matrix<f32> {
         let c = angle.cos();
         let s = angle.sin();
-        Matrix::from([[1.0, 0.0, 0.0],
-                      [0.0,   c,  -s],
-                      [0.0,   s,   c]])
+        Matrix::from([[1.0, 0.0, 0.0], [0.0, c, -s], [0.0, s, c]])
     }
 
     pub fn new_rotation_y(angle: f32) -> Matrix<f32> {
         let c = angle.cos();
         let s = angle.sin();
-        Matrix::from([[  c, 0.0,  -s],
-                      [0.0, 1.0, 0.0],
-                      [  s, 0.0,   c]])
+        Matrix::from([[c, 0.0, -s], [0.0, 1.0, 0.0], [s, 0.0, c]])
     }
 
     pub fn set_rotation_z(&mut self, angle: f32) {
         let c = angle.cos();
         let s = angle.sin();
 
-        self[0] = [c,    -s, 0.0].into();
-        self[1] = [s,     c, 0.0].into();
+        self[0] = [c, -s, 0.0].into();
+        self[1] = [s, c, 0.0].into();
         self[2] = [0.0, 0.0, 1.0].into();
     }
 
@@ -101,17 +94,17 @@ impl Matrix<f32> {
         let s = angle.sin();
 
         self[0] = [1.0, 0.0, 0.0].into();
-        self[1] = [0.0,   c,  -s].into();
-        self[2] = [0.0,   s,   c].into();
+        self[1] = [0.0, c, -s].into();
+        self[2] = [0.0, s, c].into();
     }
 
     pub fn set_rotation_y(&mut self, angle: f32) {
         let c = angle.cos();
         let s = angle.sin();
 
-        self[0] = [c,   0.0,  -s].into();
+        self[0] = [c, 0.0, -s].into();
         self[1] = [0.0, 1.0, 0.0].into();
-        self[2] = [s,   0.0,   c].into();
+        self[2] = [s, 0.0, c].into();
     }
 
     pub fn vecmult(&self, rhs: &Vec<f32>) -> Self {
@@ -138,10 +131,9 @@ impl Matrix<f32> {
 }
 
 // -- [From impls] --------------------------------------------------------
-impl<T: Default + Clone + Display + Copy> From<[[T;3];3]> for Matrix<T>
-{
-    fn from(a: [[T;3];3]) -> Self {
-        let mut m : Matrix::<T> = Matrix::new(3, 3);
+impl<T: Default + Clone + Display + Copy> From<[[T; 3]; 3]> for Matrix<T> {
+    fn from(a: [[T; 3]; 3]) -> Self {
+        let mut m: Matrix<T> = Matrix::new(3, 3);
         for r in 0..3 {
             for c in 0..3 {
                 m[r].push(a[r][c]);
@@ -152,14 +144,13 @@ impl<T: Default + Clone + Display + Copy> From<[[T;3];3]> for Matrix<T>
     }
 }
 
-impl<T: Default + Clone + Display + Copy> From<[[T;3];2]> for Matrix<T>
-{
-    fn from(a: [[T;3];2]) -> Self {
-        let mut m : Matrix::<T> = Matrix::new(2, 3);
+impl<T: Default + Clone + Display + Copy> From<[[T; 3]; 2]> for Matrix<T> {
+    fn from(a: [[T; 3]; 2]) -> Self {
+        let mut m: Matrix<T> = Matrix::new(2, 3);
 
         for r in 0..2 {
             for c in 0..3 {
-                m[r][c]= a[r][c];
+                m[r][c] = a[r][c];
             }
         }
 
@@ -172,8 +163,7 @@ impl<T: Default + Clone + Display + Copy> From<[[T;3];2]> for Matrix<T>
 // ------------------------------------------------------------------------
 
 // -- [Operator []] -------------------------------------------------------
-impl<T: Default + Clone> Index<usize> for Matrix<T>
-{
+impl<T: Default + Clone> Index<usize> for Matrix<T> {
     type Output = Vec<T>;
 
     fn index(&self, i: usize) -> &Self::Output {
@@ -181,8 +171,7 @@ impl<T: Default + Clone> Index<usize> for Matrix<T>
     }
 }
 
-impl<T: Default + Clone> IndexMut<usize> for Matrix<T>
-{
+impl<T: Default + Clone> IndexMut<usize> for Matrix<T> {
     //type Output = Vec<T>;
 
     fn index_mut(&mut self, i: usize) -> &mut Self::Output {
@@ -194,7 +183,8 @@ impl<T: Default + Clone> IndexMut<usize> for Matrix<T>
 // -- [Operator *] --------------------------------------------------------
 /// Matrix<T> * Matrix<T>
 impl<T> Mul for &Matrix<T>
-where T: Default + Clone + Copy + Mul<Output=T> + AddAssign + Display
+where
+    T: Default + Clone + Copy + Mul<Output = T> + AddAssign + Display,
 {
     type Output = Matrix<T>;
 
@@ -251,7 +241,8 @@ where T: Default + Clone + Copy + Mul<Output=T> + AddAssign + Display
 // }
 
 impl<T> Mul<&[T]> for &Matrix<T>
-where T: Default + Clone + Copy + Mul<Output=T> + AddAssign + Display
+where
+    T: Default + Clone + Copy + Mul<Output = T> + AddAssign + Display,
 {
     type Output = Matrix<T>;
 
@@ -288,19 +279,19 @@ mod tests {
 
     #[test]
     fn i32_matrix_creation() {
-        let m : Matrix::<i32> = Matrix::new(2, 3);
-        assert_eq!(m.m, [[0,0,0],[0,0,0]]);
+        let m: Matrix<i32> = Matrix::new(2, 3);
+        assert_eq!(m.m, [[0, 0, 0], [0, 0, 0]]);
     }
 
     #[test]
     fn f32_matrix_creation() {
         let m: Matrix<f32> = Matrix::new(2, 3);
-        assert_eq!(m.m, [[0.0, 0.0, 0.0],[0.0, 0.0 , 0.0]]);
+        assert_eq!(m.m, [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0]]);
     }
 
     #[test]
     fn matrix_vec_mult() {
-        let pm : Matrix<f32> = Matrix::<f32>::new_projection2d();
+        let pm: Matrix<f32> = Matrix::<f32>::new_projection2d();
         let v = vec![1.2, 3.4, 2.8];
 
         // pm.print_matrix();

@@ -14,7 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // -- [Use std] -----------------------------------------------------------
-use std::{vec, rc::Rc};
+use std::{rc::Rc, vec};
 // -- [Use own] -----------------------------------------------------------
 use crate::model::matrix;
 // -- [Use others] --------------------------------------------------------
@@ -23,37 +23,45 @@ use eframe::egui;
 /// Our app. data.
 pub struct R3dApp {
     world: egui::Rect, // -- world coordinates
-    pub (crate) points: Rc<Vec<Vec<f32>>>,
+    pub(crate) points: Rc<Vec<Vec<f32>>>,
     projm: matrix::Matrix<f32>,
     rotm: matrix::Matrix<f32>,
-    pub dv: bool, // Draw vertices?
+    pub dv: bool,          // Draw vertices?
     pub perspective: bool, // Apply perspective?
-    pub astep: f32, // Angle step
-    pub distance: f32, // Camera distance
+    pub astep: f32,        // Angle step
+    pub distance: f32,     // Camera distance
 }
 
 impl R3dApp {
     pub fn new(w: egui::Rect) -> Self {
         let world = w;
         let rotm = matrix::Matrix::<f32>::new_rotation_z(0.0);
-        let projm= matrix::Matrix::<f32>::new_projection2d();
+        let projm = matrix::Matrix::<f32>::new_projection2d();
         let points: Rc<Vec<Vec<f32>>> = Rc::new(vec![
             vec![-0.5, -0.5, -0.5], // #0
-            vec![ 0.5, -0.5, -0.5], // #1
-            vec![ 0.5,  0.5, -0.5], // #2
-            vec![-0.5,  0.5, -0.5], // #3
-
-            vec![-0.5, -0.5,  0.5], // #4
-            vec![ 0.5, -0.5,  0.5], // #5
-            vec![ 0.5,  0.5,  0.5], // #6
-            vec![-0.5,  0.5,  0.5], // #7
+            vec![0.5, -0.5, -0.5],  // #1
+            vec![0.5, 0.5, -0.5],   // #2
+            vec![-0.5, 0.5, -0.5],  // #3
+            vec![-0.5, -0.5, 0.5],  // #4
+            vec![0.5, -0.5, 0.5],   // #5
+            vec![0.5, 0.5, 0.5],    // #6
+            vec![-0.5, 0.5, 0.5],   // #7
         ]);
         let dv = true;
         let astep = 0.03;
         let distance = 2.0;
         let perspective = true;
 
-        R3dApp { world, points, projm, rotm, dv, perspective, astep, distance }
+        R3dApp {
+            world,
+            points,
+            projm,
+            rotm,
+            dv,
+            perspective,
+            astep,
+            distance,
+        }
     }
 
     pub fn set_projection_value(&mut self, v: f32) {
@@ -71,28 +79,28 @@ impl R3dApp {
 
     pub fn project(&self, p: &[f32]) -> Vec<f32> {
         let m = &self.projm * p;
-        let v: Vec<f32> = vec!(m[0][0],m[1][0],0.0);
+        let v: Vec<f32> = vec![m[0][0], m[1][0], 0.0];
         v
     }
 
     pub fn rotate_x(&mut self, a: f32, p: &[f32]) -> Vec<f32> {
         self.rotm.set_rotation_x(a);
         let m = &self.rotm * p;
-        let v: Vec<f32> = vec!(m[0][0],m[1][0],m[2][0]);
+        let v: Vec<f32> = vec![m[0][0], m[1][0], m[2][0]];
         v
     }
 
     pub fn rotate_y(&mut self, a: f32, p: &[f32]) -> Vec<f32> {
         self.rotm.set_rotation_y(a);
         let m = &self.rotm * p;
-        let v: Vec<f32> = vec!(m[0][0],m[1][0],m[2][0]);
+        let v: Vec<f32> = vec![m[0][0], m[1][0], m[2][0]];
         v
     }
 
     pub fn rotate_z(&mut self, a: f32, p: &[f32]) -> Vec<f32> {
         self.rotm.set_rotation_z(a);
         let m = &self.rotm * p;
-        let v: Vec<f32> = vec!(m[0][0],m[1][0],m[2][0]);
+        let v: Vec<f32> = vec![m[0][0], m[1][0], m[2][0]];
         v
     }
 }

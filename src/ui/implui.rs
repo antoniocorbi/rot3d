@@ -17,10 +17,7 @@
 //use rand::distributions::Uniform;
 //use rand::Rng;
 
-use eframe::{
-    egui,
-    App, Frame, epaint::Color32,
-};
+use eframe::{egui, epaint::Color32, App, Frame};
 
 use crate::model::r3dapp;
 // ------------------------------------------------------------------------
@@ -103,8 +100,10 @@ impl Ui for r3dapp::R3dApp {
                 let _pointer_pos;
                 // This block from: https://github.com/emilk/egui/pull/1050
                 {
-                    _pointer_pos = ctx.pointer_interact_pos().map_or( /* or */ egui::Pos2::from([0.0, 0.0]),
-                                                                    /* map */ |pos| { pos });
+                    _pointer_pos = ctx.pointer_interact_pos().map_or(
+                        /* or */ egui::Pos2::from([0.0, 0.0]),
+                        /* map */ |pos| pos,
+                    );
                     // println!("mx: {}, my: {}", pointer_pos.x, pointer_pos.y);
                 }
 
@@ -116,21 +115,23 @@ impl Ui for r3dapp::R3dApp {
         });
     }
 
-    fn draw_contents(&mut self, ui: &mut egui::Ui,
-                     screenr: egui::Rect) {
+    fn draw_contents(&mut self, ui: &mut egui::Ui, screenr: egui::Rect) {
         let from_r = self.world(); // Get world coordinates
         let to_r = screenr;
         let to_screen = eframe::egui::emath::RectTransform::from_to(from_r, to_r);
         //        let from_screen = to_screen.inverse();
 
-        static mut ANGLE : f32 = 0.0;
+        static mut ANGLE: f32 = 0.0;
 
         let a = unsafe { ANGLE };
         let s = 50.0;
         // Draw points.
         let radius = 2.0;
 
-        let rpvec : Vec<egui::Rect> = self.points.clone().iter()
+        let rpvec: Vec<egui::Rect> = self
+            .points
+            .clone()
+            .iter()
             .map(|op| {
                 // [1] Origin point
                 // Rotate in y / x / z axes
@@ -142,7 +143,7 @@ impl Ui for r3dapp::R3dApp {
                 let z = if self.perspective {
                     1.0 / (self.distance - oscrp[2])
                 } else {
-                    1.0/ self.distance
+                    1.0 / self.distance
                 };
                 self.set_projection_value(z);
 
@@ -162,7 +163,8 @@ impl Ui for r3dapp::R3dApp {
                 // ors
 
                 to_screen.transform_rect(or)
-            }).collect();
+            })
+            .collect();
 
         // ----------------------------------------------------------------
 
@@ -204,26 +206,27 @@ impl Ui for r3dapp::R3dApp {
         // -- [1] Draw vertices -------------------------------------------
         if self.dv {
             rpvec.iter().for_each(|r| {
-                ui.painter().circle_filled(r.min,
-                                           r.width()/self.distance,
-                                           egui::Color32::WHITE);
+                ui.painter()
+                    .circle_filled(r.min, r.width() / self.distance, egui::Color32::WHITE);
             });
         }
 
         // -- [2] Draw connections ----------------------------------------
-        let strk = egui::Stroke::new(0.0125*s, Color32::LIGHT_GRAY);
+        let strk = egui::Stroke::new(0.0125 * s, Color32::LIGHT_GRAY);
         for i in 0..4 {
-            let ls = [rpvec[i].min, rpvec[(i+1) % 4].min];
+            let ls = [rpvec[i].min, rpvec[(i + 1) % 4].min];
             ui.painter().line_segment(ls, strk);
 
-            let ls = [rpvec[i+4].min, rpvec[((i+1) % 4) + 4].min];
+            let ls = [rpvec[i + 4].min, rpvec[((i + 1) % 4) + 4].min];
             ui.painter().line_segment(ls, strk);
 
-            let ls = [rpvec[i].min, rpvec[i+4].min];
+            let ls = [rpvec[i].min, rpvec[i + 4].min];
             ui.painter().line_segment(ls, strk);
         }
 
-        unsafe { ANGLE += self.astep; }
+        unsafe {
+            ANGLE += self.astep;
+        }
     }
 }
 
@@ -238,8 +241,7 @@ impl App for r3dapp::R3dApp {
     //     ctx.set_visuals(egui::style::Visuals::dark());
     // }
 
-    fn update(&mut self, ctx: &eframe::egui::Context,
-              frame: &mut eframe::Frame) {
+    fn update(&mut self, ctx: &eframe::egui::Context, frame: &mut eframe::Frame) {
         self.create_central_panel(ctx, frame);
     }
 

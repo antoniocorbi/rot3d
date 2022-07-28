@@ -14,11 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // -- Modules: ------------------------------------------------------------
-use eframe::{
-    NativeOptions,
-    egui,
-    run_native
-};
+use eframe::{egui, run_native, NativeOptions};
 mod model;
 mod ui;
 
@@ -31,21 +27,22 @@ fn main() {
     println!("Hello, world!");
 
     #[allow(unused_variables)]
-    let world = egui::Rect::from_min_max([-100.0, -100.0].into(),
-                                         [100.0, 100.0].into());
-    let app : r3dapp::R3dApp = r3dapp::R3dApp::new(world);
+    let world = egui::Rect::from_min_max([-100.0, -100.0].into(), [100.0, 100.0].into());
+    let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
 
-    let native_options = NativeOptions{
+    let native_options = NativeOptions {
         transparent: true,
         resizable: true,
         initial_window_size: Some([640.0, 480.0].into()),
-        .. Default::default()
+        ..Default::default()
     };
-    run_native("Rot32 App", native_options,
-               Box::new(
-                   |cc| {
-                       // This was done previously inApp::setup
-                       cc.egui_ctx.set_visuals(eframe::egui::Visuals::dark());
-                       Box::new(app)
-                   }));
+    run_native(
+        "Rot32 App",
+        native_options,
+        Box::new(|cc| {
+            // This was done previously inApp::setup
+            cc.egui_ctx.set_visuals(eframe::egui::Visuals::dark());
+            Box::new(app)
+        }),
+    );
 }
