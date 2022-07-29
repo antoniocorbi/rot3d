@@ -22,6 +22,14 @@ alias b := build
 # Build web app
 alias bw := bweb
 @bweb:
+    echo Building rot3d web app
+    cargo build --release --lib --target wasm32-unknown-unknown
+    echo Generating JS bindings for the wasm file
+    wasm-bindgen "target/wasm32-unknown-unknown/release/rot3d.wasm" --out-dir docs --no-modules --no-typescript
+    echo Optimizing the wasm file
+    wasm-opt "docs/rot3d_bg.wasm" -O2 --fast-math -o "docs/rot3d_bg.wasm"
+
+@oldbweb:
     echo Building rot3d webapp
     cd {{justfile_directory()}}; ./build_web.sh
 
@@ -29,8 +37,8 @@ alias bw := bweb
 alias rw := rweb
 @rweb:
     echo Running rot3d web app
-    basic-http-server --addr 127.0.0.1:8080 {{justfile_directory()}}/docs &
-    firefox 127.0.0.1:8080
+    firefox 127.0.0.1:8080 &
+    basic-http-server --addr 127.0.0.1:8080 {{justfile_directory()}}/docs
 
 # Run rot3d App
 alias r := run
