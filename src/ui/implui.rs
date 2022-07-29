@@ -135,7 +135,7 @@ impl Ui for r3dapp::R3dApp {
             .map(|op| {
                 // [1] Origin point
                 // Rotate in y / x / z axes
-                let mut oscrp = self.rotate_y(a, &op);
+                let mut oscrp = self.rotate_y(a, op);
                 oscrp = self.rotate_x(a, &oscrp);
                 oscrp = self.rotate_z(a, &oscrp);
 
