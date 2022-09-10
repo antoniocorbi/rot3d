@@ -9,7 +9,7 @@ edition = "2021"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-eframe="0.18"
+eframe="0.19"
 
 [features]
 default = []

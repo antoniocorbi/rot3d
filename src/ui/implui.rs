@@ -84,7 +84,7 @@ impl Ui for r3dapp::R3dApp {
                 ui.separator();
 
                 if ui.button("Quit").clicked() {
-                    frame.quit();
+                    frame.close();
                 }
             });
             ui.separator();
