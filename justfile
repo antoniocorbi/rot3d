@@ -33,15 +33,15 @@ alias bw := bweb
     echo Building rot3d webapp
     cd {{justfile_directory()}}; ./build_web.sh
 
-# Run web app
 alias rw := rweb
+# Run web app
 @rweb:
     echo Running rot3d web app
     firefox 127.0.0.1:8080 &
     basic-http-server --addr 127.0.0.1:8080 {{justfile_directory()}}/docs
 
-# Run rot3d App
 alias r := run
+# Run rot3d App
 run:
     cargo run
 
@@ -67,6 +67,15 @@ run:
 @clean:
     cargo clean
     find . -name "*~" -delete
+
+alias c := check
+# Standard checks
+@check:
+    cargo check
+
+# Clippy checks
+@cl:
+    cargo clippy -- -D warnings -W clippy::pedantic
 
 ## Docs  ------------------------------------------------------------------
 
