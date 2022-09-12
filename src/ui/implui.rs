@@ -84,6 +84,8 @@ impl Ui for r3dapp::R3dApp {
                 ui.separator();
 
                 if ui.button("Quit").clicked() {
+                    //#[cfg(not(target_family = "wasm"))]
+                    #[cfg(not (target_arch = "wasm32"))]
                     frame.close();
                 }
             });

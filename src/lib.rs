@@ -25,8 +25,12 @@ pub fn start(canvas_id: &str) -> Result<(), eframe::wasm_bindgen::JsValue> {
 
     //let app = TemplateApp::default();
 
-    let world = eframe::egui::Rect::from_min_max([-100.0, -100.0].into(), [100.0, 100.0].into());
+    let world = eframe::egui::Rect::from_min_max([-100.0, -100.0].into(),
+                                                 [100.0, 100.0].into());
     let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
 
-    eframe::start_web(canvas_id, Box::new(|cc| Box::new(app)))
+    // v0.19
+    let web_options = eframe::WebOptions::default();
+
+    eframe::start_web(canvas_id, web_options, Box::new(|cc| Box::new(app)))
 }
