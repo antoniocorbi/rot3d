@@ -14,7 +14,7 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 // -- Modules: ------------------------------------------------------------
-use eframe::{egui, run_native, NativeOptions};
+use eframe::egui;
 mod model;
 mod ui;
 
@@ -27,15 +27,17 @@ fn main() {
     println!("Hello, world!");
 
     #[allow(unused_variables)]
-    let world = egui::Rect::from_min_max([-100.0, -100.0].into(), [100.0, 100.0].into());
+    let world = egui::Rect::from_min_max([-100.0, -100.0].into(),
+                                         [100.0, 100.0].into());
     let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
 
-    let native_options = NativeOptions {
+    let native_options = eframe::NativeOptions {
         transparent: true,
         resizable: true,
         initial_window_size: Some([640.0, 480.0].into()),
         ..Default::default()
     };
+
     run_native(
         "Rot32 App",
         native_options,
@@ -45,4 +47,32 @@ fn main() {
             Box::new(app)
         }),
     );
+}
+
+// when compiling to web using trunk.
+#[cfg(target_arch = "wasm32")]
+fn main() {
+    // Make sure panics are logged using `console.error`.
+    console_error_panic_hook::set_once();
+
+    // Redirect tracing to console.log and friends:
+    tracing_wasm::set_as_global_default();
+
+    #[allow(unused_variables)]
+    let world = egui::Rect::from_min_max([-100.0, -100.0].into(),
+                                         [100.0, 100.0].into());
+    let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
+
+    let web_options = eframe::WebOptions::default();
+    eframe::start_web(
+        "rot3d_app_id", // hardcode it
+        web_options,
+        //Box::new(|cc| Box::new(eframe_template::TemplateApp::new(cc))),
+        Box::new(|cc| {
+            // This was done previously inApp::setup
+            cc.egui_ctx.set_visuals(eframe::egui::Visuals::dark());
+            Box::new(app)
+        }),
+    )
+    .expect("failed to start eframe");
 }
