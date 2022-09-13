@@ -38,7 +38,7 @@ fn main() {
         ..Default::default()
     };
 
-    run_native(
+    eframe::run_native(
         "Rot32 App",
         native_options,
         Box::new(|cc| {
