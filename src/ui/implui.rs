@@ -85,7 +85,7 @@ impl Ui for r3dapp::R3dApp {
 
                 if ui.button("Quit").clicked() {
                     //#[cfg(not(target_family = "wasm"))]
-                    #[cfg(not (target_arch = "wasm32"))]
+                    #[cfg(not(target_arch = "wasm32"))]
                     frame.close();
                 }
             });
@@ -239,7 +239,7 @@ impl App for r3dapp::R3dApp {
     //          ctx: &eframe::egui::Context,
     //          _frame: &eframe::epi::Frame,
     //          _storage: Option<&dyn eframe::epi::Storage>,) {
-    //     println!("In setup: ...");
+    //println!("In setup: ...");
     //     ctx.set_visuals(egui::style::Visuals::dark());
     // }
 
