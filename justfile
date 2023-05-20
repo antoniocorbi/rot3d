@@ -1,5 +1,5 @@
 
-set shell := ["fish", "-c"]
+#set shell := ["fish", "-c"]
 
 # List this help
 @default:
