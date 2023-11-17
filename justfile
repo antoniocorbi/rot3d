@@ -44,7 +44,13 @@ alias rw := rweb
 alias r := run
 # Run rot3d App
 run:
-    cargo run
+    #! /bin/sh
+    echo Running GUI...
+    if [[ $(grep -ci nixos /etc/lsb-release) > 1 ]]; then
+      nix-shell shell.nix --command "cargo r"
+    else
+      cargo r --release
+    fi
 
 # Count lines of code
 @sloc:
