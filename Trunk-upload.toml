@@ -1,0 +1,12 @@
+# An example Trunk.toml with all possible fields along with their defaults.
+# From: https://github.com/thedodd/trunk/blob/master/Trunk.toml
+
+[build]
+# The index HTML file to drive the bundling process.
+target = "index.html"
+# Build in release mode.
+release = false
+# The output dir for all final assets.
+dist = "dist"
+# The public URL from which assets are to be served.
+public_url = "./"

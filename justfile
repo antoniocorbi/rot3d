@@ -23,23 +23,19 @@ alias b := build
 alias bw := bweb
 @bweb:
     echo Building rot3d web app
-    trunk build
-    #cargo build --release --lib --target wasm32-unknown-unknown
-    #echo Generating JS bindings for the wasm file
-    #wasm-bindgen "target/wasm32-unknown-unknown/release/rot3d.wasm" --out-dir docs --no-modules --no-typescript
-    #echo Optimizing the wasm file
-    #wasm-opt "docs/rot3d_bg.wasm" -O2 --fast-math -o "docs/rot3d_bg.wasm"
-
-@oldbweb:
-    echo Building rot3d webapp
-    cd {{justfile_directory()}}; ./build_web.sh
+    trunk --config Trunk-upload.toml -v build
 
 alias rw := rweb
 # Run web app
 @rweb:
-    echo Running rot3d web app
-    firefox 127.0.0.1:8080 &
-    basic-http-server --addr 127.0.0.1:8080 {{justfile_directory()}}/dist
+    echo Serving rot3d WEB app...
+    trunk serve --public-url=/
+
+# Upload to web server
+@upload: bweb
+    echo Copying to Altea: https://www.dlsi.ua.es/asignaturas/dca/rot3d
+    ssh altea.dlsi.ua.es "mkdir -p web-dca/rot3d"
+    scp -r dist/* altea.dlsi.ua.es:web-dca/rot3d
 
 alias r := run
 # Run rot3d App

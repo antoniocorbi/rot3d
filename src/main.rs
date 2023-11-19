@@ -52,27 +52,49 @@ fn main() {
 // when compiling to web using trunk.
 #[cfg(target_arch = "wasm32")]
 fn main() {
-    // Make sure panics are logged using `console.error`.
-    console_error_panic_hook::set_once();
+    // Redirect `log` message to `console.log` and friends:
+    //eframe::WebLogger::init(log::LevelFilter::Debug).ok();
 
-    // Redirect tracing to console.log and friends:
-    tracing_wasm::set_as_global_default();
-
-    #[allow(unused_variables)]
+    //let mut ad = app::MAvgApp::new("assets/data.csv", "Spain", true);
     let world = egui::Rect::from_min_max([-100.0, -100.0].into(),
                                          [100.0, 100.0].into());
     let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
-
     let web_options = eframe::WebOptions::default();
-    eframe::start_web(
-        "rot3d_app_id", // hardcode it
-        web_options,
-        //Box::new(|cc| Box::new(eframe_template::TemplateApp::new(cc))),
-        Box::new(|cc| {
-            // This was done previously inApp::setup
-            cc.egui_ctx.set_visuals(eframe::egui::Visuals::dark());
-            Box::new(app)
-        }),
-    )
-    .expect("failed to start eframe");
+
+    wasm_bindgen_futures::spawn_local(async {
+        eframe::WebRunner::new()
+            .start(
+                "rot3d_app_id", // hardcode it
+                web_options,
+                Box::new(|cc| Box::new(app)),
+            )
+            .await
+            .expect("failed to start eframe");
+    });
 }
+
+// fn old_web_main() {
+//     // Make sure panics are logged using `console.error`.
+//     console_error_panic_hook::set_once();
+
+//     // Redirect tracing to console.log and friends:
+//     tracing_wasm::set_as_global_default();
+
+//     #[allow(unused_variables)]
+//     let world = egui::Rect::from_min_max([-100.0, -100.0].into(),
+//                                          [100.0, 100.0].into());
+//     let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
+
+//     let web_options = eframe::WebOptions::default();
+//     eframe::start_web(
+//         "rot3d_app_id", // hardcode it
+//         web_options,
+//         //Box::new(|cc| Box::new(eframe_template::TemplateApp::new(cc))),
+//         Box::new(|cc| {
+//             // This was done previously inApp::setup
+//             cc.egui_ctx.set_visuals(eframe::egui::Visuals::dark());
+//             Box::new(app)
+//         }),
+//     )
+//     .expect("failed to start eframe");
+// }
