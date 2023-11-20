@@ -23,7 +23,8 @@ alias b := build
 alias bw := bweb
 @bweb:
     echo Building rot3d web app
-    trunk --config Trunk-upload.toml -v build
+    #trunk --config Trunk-upload.toml -v build
+    trunk build --public-url=asignaturas/dca/rot3d
 
 alias rw := rweb
 # Run web app
