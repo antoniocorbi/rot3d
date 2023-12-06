@@ -1,6 +1,9 @@
 
 #set shell := ["fish", "-c"]
 
+# Subject
+subject := "pc"
+
 # List this help
 @default:
     just --list
@@ -24,7 +27,7 @@ alias bw := bweb
 @bweb:
     echo Building rot3d web app
     #trunk --config Trunk-upload.toml -v build
-    trunk build --public-url=asignaturas/dca/rot3d
+    trunk build --public-url=asignaturas/{{subject}}/rot3d
 
 alias rw := rweb
 # Run web app
@@ -34,9 +37,9 @@ alias rw := rweb
 
 # Upload to web server
 @upload: bweb
-    echo Copying to Altea: https://www.dlsi.ua.es/asignaturas/dca/rot3d
-    ssh altea.dlsi.ua.es "mkdir -p web-dca/rot3d"
-    scp -r dist/* altea.dlsi.ua.es:web-dca/rot3d
+    echo Copying to Altea: https://www.dlsi.ua.es/asignaturas/{{subject}}/rot3d
+    ssh altea.dlsi.ua.es "mkdir -p web-{{subject}}/rot3d"
+    scp -r dist/* altea.dlsi.ua.es:web-{{subject}}/rot3d
 
 alias r := run
 # Run rot3d App
