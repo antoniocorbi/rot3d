@@ -44,7 +44,7 @@ impl Scalable for Vec<f32> {
 }
 
 impl Ui for r3dapp::R3dApp {
-    fn create_central_panel(&mut self, ctx: &egui::Context, frame: &mut Frame) {
+    fn create_central_panel(&mut self, ctx: &egui::Context, _frame: &mut Frame) {
         eframe::egui::CentralPanel::default().show(ctx, |ui| {
             // The central pane region left after adding TopPanel's and SidePanel
 
@@ -83,10 +83,11 @@ impl Ui for r3dapp::R3dApp {
 
                 ui.separator();
 
+                #[cfg(not(target_arch = "wasm32"))]
                 if ui.button("Quit").clicked() {
                     //#[cfg(not(target_family = "wasm"))]
-                    #[cfg(not(target_arch = "wasm32"))]
-                    frame.close();
+                    //0.23: frame.close();
+                    ctx.send_viewport_cmd(egui::viewport::ViewportCommand::Close)
                 }
             });
             ui.separator();

@@ -31,14 +31,24 @@ fn main() {
                                          [100.0, 100.0].into());
     let app: r3dapp::R3dApp = r3dapp::R3dApp::new(world);
 
+    // 0.23
+    // let native_options = eframe::NativeOptions {
+    //     transparent: true,
+    //     resizable: true,
+    //     initial_window_size: Some([640.0, 480.0].into()),
+    //     ..Default::default()
+    // };
+
+    // 0.24
     let native_options = eframe::NativeOptions {
-        transparent: true,
-        resizable: true,
-        initial_window_size: Some([640.0, 480.0].into()),
+        viewport: egui::ViewportBuilder::default()
+            .with_inner_size([640.0, 480.0])
+            .with_transparent(true)
+            .with_resizable(true),
         ..Default::default()
     };
 
-    eframe::run_native(
+    let _ = eframe::run_native(
         "Rot32 App",
         native_options,
         Box::new(|cc| {
