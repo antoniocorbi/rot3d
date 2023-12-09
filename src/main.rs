@@ -13,6 +13,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+// Taken from: https://youtu.be/p4Iz0XJY-Qk?si=p2bfB15RIyTz-N8h
+
 // -- Modules: ------------------------------------------------------------
 use eframe::egui;
 mod model;
