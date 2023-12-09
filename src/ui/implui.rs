@@ -92,29 +92,38 @@ impl Ui for r3dapp::R3dApp {
             });
             ui.separator();
 
-            egui::containers::Frame::dark_canvas(ui.style()).show(ui, |ui| {
-                let size = ui.available_size();
-                //let size = eframe::egui::Vec2::new(ui.available_width() * 0.5, ui.available_height() * 0.5);
-                //let size = eframe::egui::Vec2::new(512.0, 256.0);
-                let (response, _painter) = ui.allocate_painter(size, eframe::egui::Sense::drag());
+            egui::Window::new("Plot 3D").show(ctx, |ui| {
+                // ui.label("Los pixeles aleatorios se generan en una region centrada vertical y horizontalmente.");
+                // ui.label("Se pueden generar hasta 255 de ellos. Tanto sus coordenadas (X,Y) como color son aleatorios.");
+                // ui.label("El color es elegido de entre los proporcionados por la paleta.");
+                // ui.label("El resto de parámetros son los pertenecientes al filtro de convolución.\n");
+                // ui.label("(c) GPL v3, 2023, Antonio-M. Corbi Bellot. DLSI-UA.\n");
 
-                ui.set_clip_rect(response.rect);
+                egui::containers::Frame::dark_canvas(ui.style()).show(ui, |ui| {
+                    let size = ui.available_size();
+                    //let size = eframe::egui::Vec2::new(ui.available_width() * 0.5, ui.available_height() * 0.5);
+                    //let size = eframe::egui::Vec2::new(512.0, 256.0);
+                    let (response, _painter) = ui.allocate_painter(size, eframe::egui::Sense::drag());
 
-                let _pointer_pos;
-                // This block from: https://github.com/emilk/egui/pull/1050
-                {
-                    _pointer_pos = ctx.pointer_interact_pos().map_or(
-                        /* or */ egui::Pos2::from([0.0, 0.0]),
-                        /* map */ |pos| pos,
-                    );
-                    // println!("mx: {}, my: {}", pointer_pos.x, pointer_pos.y);
-                }
+                    ui.set_clip_rect(response.rect);
 
-                //self.draw_contents(ui, response.rect, pointer_pos);
-                self.draw_contents(ui, response.rect);
+                    let _pointer_pos;
+                    // This block from: https://github.com/emilk/egui/pull/1050
+                    {
+                        _pointer_pos = ctx.pointer_interact_pos().map_or(
+                            /* or */ egui::Pos2::from([0.0, 0.0]),
+                            /* map */ |pos| pos,
+                        );
+                        // println!("mx: {}, my: {}", pointer_pos.x, pointer_pos.y);
+                    }
 
-                ui.ctx().request_repaint();
+                    //self.draw_contents(ui, response.rect, pointer_pos);
+                    self.draw_contents(ui, response.rect);
+
+                    ui.ctx().request_repaint();
+                });
             });
+            
         });
     }
 
