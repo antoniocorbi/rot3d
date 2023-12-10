@@ -48,74 +48,84 @@ impl Ui for r3dapp::R3dApp {
         eframe::egui::CentralPanel::default().show(ctx, |ui| {
             // The central pane region left after adding TopPanel's and SidePanel
 
-            ui.heading("Projection & Rotation: Antonio Corbí. DLSI. UA.");
-            //ui.hyperlink("https://www.dlsi.ua.es/");
+            ui.heading("Projection & Rotation: A. Corbí. DLSI. UA.");
+            ui.label("Original idea from D. Shiffman. Click URL below:");
+            
+            //ui.hyperlink("https://youtu.be/p4Iz0XJY-Qk?si=p2bfB15RIyTz-N8h");
+            ui.hyperlink_to("3D Rendering with Rotation and Projection",
+                            "https://youtu.be/p4Iz0XJY-Qk?si=p2bfB15RIyTz-N8h");
+
             egui::warn_if_debug_build(ui);
+
             ui.separator();
+
             ui.horizontal(|ui| {
-                egui::widgets::global_dark_light_mode_buttons(ui);
-                ui.checkbox(&mut self.dv, "Show vertices");
-                ui.checkbox(&mut self.perspective, "Apply persp.");
-
-                let mut astep = self.astep;
-                ui.add(
-                    egui::Slider::new(&mut astep, 0.001..=0.09)
-                        .text("Angle step")
-                        .text_color(Color32::GOLD),
-                );
-                // Check if astep has changed
-                if astep != self.astep {
-                    // Yes! update self-astep
-                    self.astep = astep;
-                }
-
-                let mut distance = self.distance;
-                ui.add(
-                    egui::Slider::new(&mut distance, 0.2..=5.0)
-                        .text("Distance")
-                        .text_color(Color32::LIGHT_BLUE),
-                );
-                // Check if distance has changed
-                if distance != self.distance {
-                    // Yes! update self-distance
-                    self.distance = distance;
-                }
-
-                ui.separator();
-
                 #[cfg(not(target_arch = "wasm32"))]
                 if ui.button("Quit").clicked() {
                     //#[cfg(not(target_family = "wasm"))]
                     //0.23: frame.close();
                     ctx.send_viewport_cmd(egui::viewport::ViewportCommand::Close)
                 }
+
+                ui.separator();
+
+                ui.vertical(|ui| {
+                    egui::widgets::global_dark_light_mode_buttons(ui);
+                    ui.checkbox(&mut self.dv, "Show vertices");
+                    ui.checkbox(&mut self.perspective, "Apply persp.");
+
+                    let mut astep = self.astep;
+                    ui.add(
+                        egui::Slider::new(&mut astep, 0.001..=0.09)
+                            .text("Angle step")
+                            .text_color(Color32::GOLD),
+                    );
+                    // Check if astep has changed
+                    if astep != self.astep {
+                        // Yes! update self-astep
+                        self.astep = astep;
+                    }
+
+                    let mut distance = self.distance;
+                    ui.add(
+                        egui::Slider::new(&mut distance, 0.2..=5.0)
+                            .text("Distance")
+                            .text_color(Color32::LIGHT_BLUE),
+                    );
+                    // Check if distance has changed
+                    if distance != self.distance {
+                        // Yes! update self-distance
+                        self.distance = distance;
+                    }
+
+                    ui.separator();
+                });
             });
-            ui.separator();
+
+            //ui.separator();
 
             egui::Window::new("Plot 3D").show(ctx, |ui| {
-                // ui.label("Los pixeles aleatorios se generan en una region centrada vertical y horizontalmente.");
-                // ui.label("Se pueden generar hasta 255 de ellos. Tanto sus coordenadas (X,Y) como color son aleatorios.");
-                // ui.label("El color es elegido de entre los proporcionados por la paleta.");
-                // ui.label("El resto de parámetros son los pertenecientes al filtro de convolución.\n");
-                // ui.label("(c) GPL v3, 2023, Antonio-M. Corbi Bellot. DLSI-UA.\n");
+                ui.label("Play with the controls in the control panel.");
+                ui.label("(c) GPL v3, 2023, Antonio-M. Corbí Bellot. DLSI. UA.\n");
 
                 egui::containers::Frame::dark_canvas(ui.style()).show(ui, |ui| {
-                    let size = ui.available_size();
+                    let size = ui.available_size() - [10.0, 2.0].into();
+                    //let size = ui.min_size();
                     //let size = eframe::egui::Vec2::new(ui.available_width() * 0.5, ui.available_height() * 0.5);
                     //let size = eframe::egui::Vec2::new(512.0, 256.0);
                     let (response, _painter) = ui.allocate_painter(size, eframe::egui::Sense::drag());
 
                     ui.set_clip_rect(response.rect);
 
-                    let _pointer_pos;
-                    // This block from: https://github.com/emilk/egui/pull/1050
-                    {
-                        _pointer_pos = ctx.pointer_interact_pos().map_or(
-                            /* or */ egui::Pos2::from([0.0, 0.0]),
-                            /* map */ |pos| pos,
-                        );
-                        // println!("mx: {}, my: {}", pointer_pos.x, pointer_pos.y);
-                    }
+                    // let _pointer_pos;
+                    // // This block from: https://github.com/emilk/egui/pull/1050
+                    // {
+                    //     _pointer_pos = ctx.pointer_interact_pos().map_or(
+                    //         /* or */ egui::Pos2::from([0.0, 0.0]),
+                    //         /* map */ |pos| pos,
+                    //     );
+                    //     // println!("mx: {}, my: {}", pointer_pos.x, pointer_pos.y);
+                    // }
 
                     //self.draw_contents(ui, response.rect, pointer_pos);
                     self.draw_contents(ui, response.rect);
