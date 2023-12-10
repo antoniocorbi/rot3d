@@ -47,7 +47,7 @@ run:
     #! /bin/sh
     echo Running GUI...
     if [[ $(grep -ci nixos /etc/lsb-release) > 1 ]]; then
-      nix-shell shell.nix --command "cargo r"
+      nix-shell shell.nix --command "cargo r --release"
     else
       cargo r --release
     fi
