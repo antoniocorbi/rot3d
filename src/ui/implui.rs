@@ -49,16 +49,22 @@ impl Ui for r3dapp::R3dApp {
             // The central pane region left after adding TopPanel's and SidePanel
 
             ui.heading("Projection & Rotation: A. Corbí. DLSI. UA.");
-            ui.label("Original idea from D. Shiffman. Click URL below:");
-            
             //ui.hyperlink("https://youtu.be/p4Iz0XJY-Qk?si=p2bfB15RIyTz-N8h");
-            ui.hyperlink_to("3D Rendering with Rotation and Projection",
+            ui.hyperlink_to("Original idea from D. Shiffman: 3D Rendering with Rotation and Projection",
                             "https://youtu.be/p4Iz0XJY-Qk?si=p2bfB15RIyTz-N8h");
 
+            ui.horizontal(|ui| {
+                ui.label("Made with ");
+                ui.hyperlink_to("Rust", "https://www.rust-lang.org");
+                ui.label(" + ");
+                ui.hyperlink_to("Egui", "https://www.egui.rs");
+            });
+            
             egui::warn_if_debug_build(ui);
 
             ui.separator();
 
+            
             ui.horizontal(|ui| {
                 #[cfg(not(target_arch = "wasm32"))]
                 if ui.button("Quit").clicked() {
