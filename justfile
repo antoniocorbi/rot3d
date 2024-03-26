@@ -58,10 +58,11 @@ run:
 
 # List files in src
 @lf:
-    #! /usr/bin/fish
+    #! /bin/sh
     for f in src/*.rs
+    do
       ls -l $f
-    end
+    done
 
 @ff:
     find {{invocation_directory()}}/src -name \*.rs -exec ls -l {} \;
