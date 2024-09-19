@@ -56,7 +56,7 @@ fn main() {
         Box::new(|cc| {
             // This was done previously inApp::setup
             cc.egui_ctx.set_visuals(eframe::egui::Visuals::dark());
-            Box::new(app)
+            Ok(Box::new(app))
         }),
     );
 }
@@ -78,7 +78,7 @@ fn main() {
             .start(
                 "rot3d_app_id", // hardcode it
                 web_options,
-                Box::new(|cc| Box::new(app)),
+                Box::new(|cc| Ok(Box::new(app))),
             )
             .await
             .expect("failed to start eframe");

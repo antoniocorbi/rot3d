@@ -59,12 +59,12 @@ impl Ui for r3dapp::R3dApp {
                 ui.label(" + ");
                 ui.hyperlink_to("Egui", "https://www.egui.rs");
             });
-            
+
             egui::warn_if_debug_build(ui);
 
             ui.separator();
 
-            
+
             ui.horizontal(|ui| {
                 #[cfg(not(target_arch = "wasm32"))]
                 if ui.button("Quit").clicked() {
@@ -139,7 +139,7 @@ impl Ui for r3dapp::R3dApp {
                     ui.ctx().request_repaint();
                 });
             });
-            
+
         });
     }
 
